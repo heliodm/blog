@@ -1,0 +1,13 @@
+<?php
+$pageTitle = 'Acesso Negado';
+include APP_ROOT . '/includes/header.php';
+?>
+<div class="text-center py-5">
+  <i class="bi bi-shield-x display-1 text-danger"></i>
+  <h2 class="mt-3">Acesso Negado</h2>
+  <p class="text-muted">Você não tem permissão para acessar esta página.</p>
+  <a href="<?= APP_URL ?>/dashboard.php" class="btn btn-primary">
+    <i class="bi bi-house me-1"></i>Voltar ao início
+  </a>
+</div>
+<?php include APP_ROOT . '/includes/footer.php'; ?>

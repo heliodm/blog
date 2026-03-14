@@ -1,0 +1,145 @@
+/* ============================================================
+   SISTEMA DE CURRÍCULOS — PERITOS JUDICIAIS
+   Estilo personalizado sobre Bootstrap 5
+   ============================================================ */
+
+/* ----- Tipografia e base ----- */
+:root {
+  --pj-primary: #0d6efd;
+  --pj-card-shadow: 0 2px 12px rgba(0,0,0,.08);
+  --pj-radius: .6rem;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fb;
+  color: #212529;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* ----- Navbar ----- */
+.navbar-brand {
+  letter-spacing: .02em;
+  font-size: 1.2rem;
+}
+
+/* ----- Cards ----- */
+.card {
+  border-radius: var(--pj-radius) !important;
+  box-shadow: var(--pj-card-shadow);
+}
+
+.card-header {
+  border-radius: var(--pj-radius) var(--pj-radius) 0 0 !important;
+  font-size: .95rem;
+}
+
+.card-hover {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.12) !important;
+}
+
+/* ----- Formulários ----- */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--pj-primary);
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+}
+
+.form-label {
+  margin-bottom: .35rem;
+}
+
+/* ----- Botões extras ----- */
+.btn-xs {
+  padding: .2rem .45rem;
+  font-size: .75rem;
+  line-height: 1.4;
+  border-radius: .3rem;
+}
+
+/* ----- Tabs ----- */
+.nav-tabs .nav-link {
+  color: #555;
+  border-radius: .4rem .4rem 0 0;
+  font-size: .875rem;
+  padding: .5rem .85rem;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+  color: var(--pj-primary);
+}
+
+/* ----- Progress ----- */
+.progress {
+  border-radius: 1rem;
+}
+
+/* ----- Tabelas ----- */
+.table td, .table th {
+  vertical-align: middle;
+  font-size: .875rem;
+}
+
+/* ----- Perfil público ----- */
+.object-fit-cover {
+  object-fit: cover;
+}
+
+/* ----- Separador sem borda no último item ----- */
+.last-no-border:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* ----- Badge subtle (polyfill para browsers sem suporte) ----- */
+.bg-primary-subtle   { background-color: #cfe2ff !important; }
+.bg-success-subtle   { background-color: #d1e7dd !important; }
+.bg-danger-subtle    { background-color: #f8d7da !important; }
+.bg-warning-subtle   { background-color: #fff3cd !important; }
+.bg-info-subtle      { background-color: #cff4fc !important; }
+.bg-secondary-subtle { background-color: #e2e3e5 !important; }
+.bg-dark-subtle      { background-color: #d3d3d4 !important; }
+
+/* ----- Utilitários ----- */
+.h-fit { height: fit-content; }
+
+/* ----- Hero Landing ----- */
+@media (max-width: 767px) {
+  .display-5 { font-size: 1.7rem; }
+}
+
+/* ----- Footer ----- */
+footer {
+  margin-top: auto;
+}
+
+/* ----- Senha: força ----- */
+#pwStrength .strength-bar {
+  height: 5px;
+  border-radius: 3px;
+  transition: width .3s ease, background-color .3s ease;
+}
+
+/* ----- Print: currículo público ----- */
+@media print {
+  .navbar, footer, .btn, .alert { display: none !important; }
+  body { background: white !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+}
+
+/* ----- Scrollbar personalizada (Chrome/Edge) ----- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #bbb; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #888; }

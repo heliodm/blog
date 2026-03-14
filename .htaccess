@@ -1,0 +1,97 @@
+# ============================================================
+# SISTEMA DE CURRÍCULOS — PERITOS JUDICIAIS
+# Regras de segurança Apache
+# ============================================================
+
+Options -Indexes -ExecCGI
+ServerSignature Off
+
+# ---- Rewrite ----
+RewriteEngine On
+RewriteBase /blog/
+
+# Perfil público via slug amigável
+# /publico/<slug> → /publico/view.php?slug=<slug>
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^publico/([a-z0-9\-]{3,120})$ publico/view.php?slug=$1 [L,QSA]
+
+# Força HTTPS em produção (descomente em produção)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ---- Bloquear acesso a diretórios sensíveis ----
+RewriteRule ^config(/|$) - [F,L]
+RewriteRule ^includes(/|$) - [F,L]
+RewriteRule ^database(/|$) - [F,L]
+RewriteRule ^logs(/|$) - [F,L]
+
+# ---- Bloquear acesso a arquivos sensíveis ----
+<FilesMatch "\.(sql|log|env|ini|htpasswd|htaccess|bak|sh|bash)$">
+  Require all denied
+</FilesMatch>
+
+# ---- Bloquear upload de scripts PHP em /uploads ----
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_URI} ^/blog/uploads/
+  RewriteRule \.(php|phtml|php3|php4|php5|php7|phar|shtml|cgi|pl|py|rb|asp|aspx|jsp)$ - [F,L]
+</IfModule>
+
+# ---- Cabeçalhos de segurança ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Remove cabeçalhos que revelam versões
+  Header unset Server
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+</IfModule>
+
+# ---- Proteção contra clickjacking ----
+<IfModule mod_headers.c>
+  Header always append X-Frame-Options SAMEORIGIN
+</IfModule>
+
+# ---- Limitar métodos HTTP ----
+<LimitExcept GET POST HEAD>
+  Require all denied
+</LimitExcept>
+
+# ---- Prevenir leitura de arquivos PHP em /uploads ----
+<Directory uploads>
+  php_flag engine off
+  Options -ExecCGI -Indexes
+  <FilesMatch "\.php$">
+    Require all denied
+  </FilesMatch>
+</Directory>
+
+# ---- Cache de assets estáticos ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css             "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg           "access plus 30 days"
+  ExpiresByType image/png            "access plus 30 days"
+  ExpiresByType image/webp           "access plus 30 days"
+</IfModule>
+
+# ---- Compressão Gzip ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json
+</IfModule>
+
+# ---- Bloquear scanners comuns ----
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|nmap|masscan|zgrab|wget|curl) [NC]
+  RewriteRule .* - [F,L]
+</IfModule>
+
+# ---- Bloquear acesso a arquivos ocultos ----
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

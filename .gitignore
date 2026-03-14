@@ -1,0 +1,7 @@
+.env
+logs/
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.png
+uploads/*.webp
+*.log
